@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-theme-pref="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2026 Checklist PWA App — 200-Point Vibe Coder's PWA Checklist</title>
+  <meta name="description" content="An interactive 200-point checklist for building, designing, auditing and shipping production-grade Progressive Web Apps in 2026. Works offline, saves locally, installs like an app.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-58/lnExcrscDSx+u8fwCeu/3/EHxK4XU2actfdhSX1g='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f4f8">
+  <link rel="canonical" href="https://githubbest729.github.io/vibecoderschecklist/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="2026 Checklist">
+  <meta name="application-name" content="2026 Checklist">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="2026 Checklist PWA App">
+  <meta property="og:title" content="2026 Checklist PWA App — 200-Point Vibe Coder's PWA Checklist">
+  <meta property="og:description" content="200 actionable checks across 10 categories to build, audit and ship a production-grade PWA in 2026. Offline-ready and installable.">
+  <meta property="og:url" content="https://githubbest729.github.io/vibecoderschecklist/">
+  <meta property="og:image" content="https://githubbest729.github.io/vibecoderschecklist/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2026 Checklist PWA App — 200-Point Vibe Coder's PWA Checklist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 Checklist PWA App — 200-Point Vibe Coder's PWA Checklist">
+  <meta name="twitter:description" content="200 actionable checks across 10 categories to build, audit and ship a production-grade PWA in 2026.">
+  <meta name="twitter:image" content="https://githubbest729.github.io/vibecoderschecklist/og-image.png">
+
+  <script>(function(){try{var p=localStorage.getItem("vcc.theme")||"system";var d=p==="dark"||(p==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme-pref",p);document.documentElement.setAttribute("data-theme",d?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#171b26":"#f3f4f8");}catch(e){}})();</script>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to checklist</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+    <span aria-hidden="true">📡</span>
+    <span id="status-text">You are offline. Everything still works and your progress is saved on this device.</span>
+  </div>
+
+  <header class="app-header glass">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="./icons/icon-96.png" width="40" height="40" alt="">
+        <div class="brand-text">
+          <h1>2026 Checklist</h1>
+          <p>200-Point Vibe Coder's PWA Checklist</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="palette-btn" class="btn btn-ghost palette-btn" aria-haspopup="dialog" aria-label="Open command palette">
+          <span aria-hidden="true">⌘</span><span class="palette-label">Search &amp; commands</span><kbd id="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button type="button" id="install-btn" class="btn btn-primary" hidden>
+          <span aria-hidden="true">⬇️</span> Install
+        </button>
+        <button type="button" id="ios-install-btn" class="btn btn-ghost" hidden>
+          <span aria-hidden="true">📲</span> Add to Home
+        </button>
+        <div class="theme-switch" role="radiogroup" aria-label="Theme">
+          <button type="button" class="theme-opt" role="radio" aria-checked="false" data-theme-value="light" title="Light theme"><span aria-hidden="true">☀️</span><span class="sr-only">Light</span></button>
+          <button type="button" class="theme-opt" role="radio" aria-checked="false" data-theme-value="system" title="Match system theme"><span aria-hidden="true">🖥️</span><span class="sr-only">System</span></button>
+          <button type="button" class="theme-opt" role="radio" aria-checked="false" data-theme-value="dark" title="Dark theme"><span aria-hidden="true">🌙</span><span class="sr-only">Dark</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="project-bar">
+      <div class="project-inner">
+        <label for="project-select" class="project-label">Project</label>
+        <select id="project-select" aria-label="Active project"></select>
+        <button type="button" class="btn btn-ghost btn-icon" id="project-new" title="New project" aria-label="New project">＋</button>
+        <button type="button" class="btn btn-ghost btn-icon" id="project-rename" title="Rename project" aria-label="Rename project">✎</button>
+        <button type="button" class="btn btn-ghost btn-icon" id="project-delete" title="Delete project" aria-label="Delete project">🗑</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <section class="bento" aria-labelledby="dash-title">
+      <h2 id="dash-title" class="sr-only">Progress dashboard</h2>
+
+      <article class="tile tile-score card">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Overall completion">
+            <circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="12"></circle>
+            <circle id="ring-fg" class="ring-fg" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)"></circle>
+          </svg>
+          <div class="ring-label"><strong id="ring-percent">0%</strong><span>complete</span></div>
+        </div>
+        <div class="tile-body">
+          <h3 class="tile-title">Overall score</h3>
+          <p class="big"><strong id="count-done">0</strong><span> / 200</span></p>
+          <div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" id="overall-bar">
+            <div class="bar-fill" id="overall-bar-fill"></div>
+          </div>
+          <p class="dash-sub" id="dash-sub"></p>
+        </div>
+      </article>
+
+      <article class="tile tile-blockers card" id="tile-blockers">
+        <h3 class="tile-title">Critical blockers</h3>
+        <p class="big"><strong id="blockers-count">88</strong><span> Must-Have left</span></p>
+        <p class="dash-sub" id="blockers-sub">Resolve these before you ship.</p>
+        <button type="button" class="btn btn-secondary" id="btn-show-blockers">Show blockers</button>
+      </article>
+
+      <article class="tile tile-weakest card">
+        <h3 class="tile-title">Lowest-scoring category</h3>
+        <button type="button" class="weakest-btn" id="weakest-btn" aria-describedby="weakest-hint">
+          <span class="weakest-name" id="weakest-name">—</span>
+          <span class="weakest-score" id="weakest-score">0%</span>
+          <span class="bar" role="presentation"><span class="bar-fill" id="weakest-fill"></span></span>
+        </button>
+        <p class="dash-sub" id="weakest-hint">Tap to see what is left in this category.</p>
+      </article>
+
+      <article class="tile tile-quick card">
+        <h3 class="tile-title">Quick actions</h3>
+        <div class="quick-grid">
+          <button type="button" class="btn btn-primary" id="qa-next">▶ Next blocker</button>
+          <button type="button" class="btn btn-secondary" id="qa-palette">⌘ Commands</button>
+          <button type="button" class="btn btn-secondary" id="qa-pr">🧾 PR audit</button>
+          <button type="button" class="btn btn-secondary" id="qa-export">⬆️ Export</button>
+        </div>
+      </article>
+
+      <article class="tile tile-cats card">
+        <h3 class="tile-title">Category progress</h3>
+        <div class="chips-row" id="priority-stats"></div>
+        <div class="cat-meters" id="cat-meters"></div>
+      </article>
+    </section>
+
+    <section class="controls card" aria-labelledby="filters-title">
+      <h2 id="filters-title" class="sr-only">Search and filters</h2>
+      <div class="search-row">
+        <label for="search" class="sr-only">Search checklist</label>
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="Search 200 items, tags or notes…" autocomplete="off" enterkeyhint="search" spellcheck="false">
+      </div>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="filter-category">Category</label>
+          <select id="filter-category"></select>
+        </div>
+        <div class="field">
+          <label for="filter-priority">Priority</label>
+          <select id="filter-priority">
+            <option value="all">All priorities</option>
+            <option value="must-have">Must Have</option>
+            <option value="recommended">Recommended</option>
+            <option value="pro">Pro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="all">All</option>
+            <option value="remaining">Remaining</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+      </div>
+      <div class="toolbar">
+        <p id="result-count" class="result-count" role="status" aria-live="polite">Showing 200 of 200 items</p>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-ghost" id="btn-clear-filters">Clear filters</button>
+          <button type="button" class="btn btn-ghost" id="btn-toggle-all">Expand all</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions card" aria-labelledby="actions-title">
+      <h2 id="actions-title" class="actions-title">Backup &amp; reports</h2>
+      <div class="actions-row">
+        <button type="button" class="btn btn-secondary" id="btn-pr">🧾 Copy GitHub PR Audit Report</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-md">📋 Copy Markdown</button>
+        <button type="button" class="btn btn-secondary" id="btn-export">⬆️ Export JSON</button>
+        <button type="button" class="btn btn-secondary" id="btn-import">⬇️ Import JSON</button>
+        <button type="button" class="btn btn-secondary" id="btn-print">🖨️ Print / PDF</button>
+        <button type="button" class="btn btn-danger" id="btn-reset">Reset progress</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+
+    <section id="list" class="list" aria-label="Checklist items"></section>
+
+    <div id="empty-state" class="empty-state card" hidden>
+      <div class="empty-icon" aria-hidden="true">🕵️</div>
+      <h2>No items match</h2>
+      <p>Try a different keyword or clear the filters to see all 200 checks.</p>
+      <button type="button" class="btn btn-primary" id="btn-empty-clear">Clear filters</button>
+    </div>
+
+    <footer class="app-footer">
+      <p>2026 Checklist PWA App · <span id="app-version">v2.0.0</span> · Your progress is stored only on this device.</p>
+    </footer>
+  </main>
+
+  <nav class="bottom-nav glass" aria-label="Quick navigation">
+    <button type="button" class="bn-item" id="bn-dash"><span aria-hidden="true">📊</span><span>Dashboard</span></button>
+    <button type="button" class="bn-item" id="bn-list"><span aria-hidden="true">✅</span><span>Checklist</span></button>
+    <button type="button" class="bn-item" id="bn-palette"><span aria-hidden="true">⌘</span><span>Search</span></button>
+    <button type="button" class="bn-item" id="bn-pr"><span aria-hidden="true">🧾</span><span>PR audit</span></button>
+  </nav>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="update-toast" class="update-toast" role="alert" hidden>
+    <span>A new version is ready.</span>
+    <button type="button" class="btn btn-primary btn-sm" id="update-reload">Reload</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="update-dismiss">Later</button>
+  </div>
+
+  <dialog id="palette" class="dialog palette" aria-label="Command palette">
+    <div class="palette-box">
+      <div class="palette-input-row">
+        <span aria-hidden="true">⌘</span>
+        <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search items, jump to a category, or run a command" placeholder="Search items, jump to category, run a command…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul id="palette-list" class="palette-list" role="listbox" aria-label="Results"></ul>
+      <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> run · <kbd>Esc</kbd> close</p>
+    </div>
+  </dialog>
+
+  <dialog id="name-dialog" class="dialog" aria-labelledby="name-title">
+    <form method="dialog" class="dialog-body">
+      <h2 id="name-title">Project name</h2>
+      <div class="field">
+        <label for="name-input">Name</label>
+        <input id="name-input" type="text" maxlength="40" autocomplete="off" required>
+      </div>
+      <div class="dialog-actions reverse">
+        <button class="btn btn-primary" value="ok" id="name-ok">Save</button>
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ios-dialog" class="dialog" aria-labelledby="ios-title">
+    <form method="dialog" class="dialog-body">
+      <h2 id="ios-title">Install on iPhone or iPad</h2>
+      <ol class="steps">
+        <li>Open this page in <strong>Safari</strong>.</li>
+        <li>Tap the <strong>Share</strong> button <span aria-hidden="true">⎙</span> in the toolbar.</li>
+        <li>Scroll and choose <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong>. The app now launches full-screen and works offline.</li>
+      </ol>
+      <div class="dialog-actions"><button class="btn btn-primary" value="close">Got it</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog-body">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel">Cancel</button>
+        <button class="btn btn-danger" value="ok" id="confirm-ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p class="noscript">This app needs JavaScript enabled to show the interactive checklist.</p></noscript>
+
+  <script src="./js/checklist-data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

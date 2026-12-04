@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "2026 Checklist PWA App",
+  "short_name": "2026 Checklist",
+  "description": "An interactive 200-point checklist for building, designing, auditing and shipping production-grade Progressive Web Apps in 2026. Works offline.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "background_color": "#f3f4f8",
+  "theme_color": "#4b45d6",
+  "categories": ["productivity", "developer", "utilities"],
+  "icons": [
+    { "src": "./icons/icon-72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "./screenshots/screenshot-wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Progress dashboard and checklist on desktop" },
+    { "src": "./screenshots/screenshot-narrow.png", "sizes": "750x1334", "type": "image/png", "form_factor": "narrow", "label": "Checklist on a phone" }
+  ],
+  "shortcuts": [
+    { "name": "Remaining items", "short_name": "Remaining", "description": "Show only unchecked items", "url": "./?filter=remaining&source=shortcut", "icons": [{ "src": "./icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Completed items", "short_name": "Completed", "description": "Review what you have finished", "url": "./?filter=completed&source=shortcut", "icons": [{ "src": "./icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Export progress", "short_name": "Export", "description": "Download a JSON backup", "url": "./?action=export&source=shortcut", "icons": [{ "src": "./icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] }
+  ]
+}

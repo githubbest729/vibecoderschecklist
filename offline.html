@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offline — 2026 Checklist</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4b45d6">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: light dark; --bg:#f3f4f8; --surface:#fbfbfd; --text:#1b1f2b; --muted:#4d5568; --accent:#4b45d6; --on:#f8f8ff; --border:#d5d9e6; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#12151c; --surface:#1b1f2b; --text:#e8eaf2; --muted:#a9b0c4; --accent:#8f8bff; --on:#12151c; --border:#343b4f; } }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100dvh; display:grid; place-items:center; padding:24px; background:var(--bg); color:var(--text); font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    main { max-width:420px; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:32px 24px; }
+    .icon { font-size:3rem; }
+    h1 { margin:8px 0; font-size:1.5rem; }
+    p { color:var(--muted); margin:0 0 20px; }
+    a, button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:14px; font:inherit; font-weight:650; cursor:pointer; text-decoration:none; margin:4px; }
+    button { background:var(--accent); color:var(--on); border:0; }
+    a { color:var(--text); border:1px solid var(--border); }
+    :focus-visible { outline:3px solid #1b66e0; outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true">📡</div>
+    <h1>You're offline</h1>
+    <p>This page isn't saved on your device yet. Your checklist and notes stay available once the app has loaded one time.</p>
+    <button type="button" id="retry">Try again</button>
+    <a href="./">Open checklist</a>
+  </main>
+  <script>
+    document.getElementById("retry").addEventListener("click", function () { window.location.reload(); });
+    window.addEventListener("online", function () { window.location.reload(); });
+  </script>
+</body>
+</html>
