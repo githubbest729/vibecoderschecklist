@@ -1,7 +1,7 @@
 /* 2026 Checklist PWA App — service worker */
 "use strict";
 
-var VERSION = "v2.0.0";
+var VERSION = "v3.0.0";
 var STATIC_CACHE = "vcc-static-" + VERSION;
 var RUNTIME_CACHE = "vcc-runtime-" + VERSION;
 var OFFLINE_URL = "./offline.html";

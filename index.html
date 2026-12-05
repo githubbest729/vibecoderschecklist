@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme-pref="system">
+<html lang="en" data-theme-pref="system" data-accent="indigo" data-density="comfortable">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>2026 Checklist PWA App — 200-Point Vibe Coder's PWA Checklist</title>
   <meta name="description" content="An interactive 200-point checklist for building, designing, auditing and shipping production-grade Progressive Web Apps in 2026. Works offline, saves locally, installs like an app.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-58/lnExcrscDSx+u8fwCeu/3/EHxK4XU2actfdhSX1g='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hMkZoAaraF9RFtYJbqhSUWg85yo/vgkqYdl5kuwshE8='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f3f4f8">
@@ -36,7 +36,7 @@
   <meta name="twitter:description" content="200 actionable checks across 10 categories to build, audit and ship a production-grade PWA in 2026.">
   <meta name="twitter:image" content="https://githubbest729.github.io/vibecoderschecklist/og-image.png">
 
-  <script>(function(){try{var p=localStorage.getItem("vcc.theme")||"system";var d=p==="dark"||(p==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme-pref",p);document.documentElement.setAttribute("data-theme",d?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#171b26":"#f3f4f8");}catch(e){}})();</script>
+  <script>(function(){try{var g=function(k){return localStorage.getItem(k)};var p=g("vcc.theme")||"system";var d=p==="dark"||(p==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.setAttribute("data-theme-pref",p);r.setAttribute("data-theme",d?"dark":"light");var a={};try{a=JSON.parse(g("vcc.accent")||"{}")||{}}catch(e){}var ac=a[d?"dark":"light"];if(["indigo","emerald","amber","rose","cyan","slate"].indexOf(ac)<0)ac="indigo";r.setAttribute("data-accent",ac);var dn=g("vcc.density");if(["compact","comfortable","spacious"].indexOf(dn)<0)dn="comfortable";r.setAttribute("data-density",dn);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#171b26":"#f3f4f8");}catch(e){}})();</script>
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
@@ -86,6 +86,14 @@
   </header>
 
   <main id="main" class="container" tabindex="-1">
+    <div id="preview-banner" class="preview-banner" role="status" hidden>
+      <span id="preview-text" class="preview-text"></span>
+      <span class="preview-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="preview-clone">Clone to My Projects</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="preview-exit">Exit preview</button>
+      </span>
+    </div>
+
     <section class="bento" aria-labelledby="dash-title">
       <h2 id="dash-title" class="sr-only">Progress dashboard</h2>
 
@@ -109,7 +117,7 @@
 
       <article class="tile tile-blockers card" id="tile-blockers">
         <h3 class="tile-title">Critical blockers</h3>
-        <p class="big"><strong id="blockers-count">88</strong><span> Must-Have left</span></p>
+        <p class="big"><strong id="blockers-count">0</strong><span> Must-Have left</span></p>
         <p class="dash-sub" id="blockers-sub">Resolve these before you ship.</p>
         <button type="button" class="btn btn-secondary" id="btn-show-blockers">Show blockers</button>
       </article>
@@ -124,13 +132,19 @@
         <p class="dash-sub" id="weakest-hint">Tap to see what is left in this category.</p>
       </article>
 
+      <article class="tile tile-chart card">
+        <h3 class="tile-title">Readiness by category</h3>
+        <svg id="readiness-chart" class="chart" viewBox="0 0 320 120" role="group" aria-label="Readiness by category, percent complete"></svg>
+        <p class="dash-sub">Bars show % complete for each of the 10 categories. Select a bar to open that category.</p>
+      </article>
+
       <article class="tile tile-quick card">
         <h3 class="tile-title">Quick actions</h3>
         <div class="quick-grid">
           <button type="button" class="btn btn-primary" id="qa-next">▶ Next blocker</button>
-          <button type="button" class="btn btn-secondary" id="qa-palette">⌘ Commands</button>
+          <button type="button" class="btn btn-secondary" id="qa-focus">⚡ Speed audit</button>
           <button type="button" class="btn btn-secondary" id="qa-pr">🧾 PR audit</button>
-          <button type="button" class="btn btn-secondary" id="qa-export">⬆️ Export</button>
+          <button type="button" class="btn btn-secondary" id="qa-png">🖼️ PNG scorecard</button>
         </div>
       </article>
 
@@ -141,12 +155,37 @@
       </article>
     </section>
 
+    <section class="appearance card" aria-labelledby="appearance-title">
+      <h2 id="appearance-title" class="actions-title">Appearance &amp; density</h2>
+      <div class="appearance-row">
+        <div class="field">
+          <span class="field-label" id="accent-label">Accent hue (saved separately for light and dark)</span>
+          <div class="swatches" id="accent-swatches" role="group" aria-labelledby="accent-label">
+            <button type="button" class="swatch" data-accent-value="indigo" aria-pressed="false" title="Indigo"><span class="sr-only">Indigo</span></button>
+            <button type="button" class="swatch" data-accent-value="emerald" aria-pressed="false" title="Emerald"><span class="sr-only">Emerald</span></button>
+            <button type="button" class="swatch" data-accent-value="amber" aria-pressed="false" title="Amber"><span class="sr-only">Amber</span></button>
+            <button type="button" class="swatch" data-accent-value="rose" aria-pressed="false" title="Rose"><span class="sr-only">Rose</span></button>
+            <button type="button" class="swatch" data-accent-value="cyan" aria-pressed="false" title="Cyan"><span class="sr-only">Cyan</span></button>
+            <button type="button" class="swatch" data-accent-value="slate" aria-pressed="false" title="Slate"><span class="sr-only">Slate</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label" id="density-label">List density</span>
+          <div class="seg" id="density-seg" role="group" aria-labelledby="density-label">
+            <button type="button" data-density-value="compact" aria-pressed="false">Compact</button>
+            <button type="button" data-density-value="comfortable" aria-pressed="true">Comfortable</button>
+            <button type="button" data-density-value="spacious" aria-pressed="false">Spacious</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="controls card" aria-labelledby="filters-title">
       <h2 id="filters-title" class="sr-only">Search and filters</h2>
       <div class="search-row">
-        <label for="search" class="sr-only">Search checklist</label>
+        <label for="search" class="sr-only">Search checklist (press / to focus)</label>
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="search" type="search" placeholder="Search 200 items, tags or notes…" autocomplete="off" enterkeyhint="search" spellcheck="false">
+        <input id="search" type="search" placeholder="Search 200 items, tags or notes…  ( / )" autocomplete="off" enterkeyhint="search" spellcheck="false">
       </div>
       <div class="filter-grid">
         <div class="field">
@@ -175,15 +214,41 @@
         <p id="result-count" class="result-count" role="status" aria-live="polite">Showing 200 of 200 items</p>
         <div class="toolbar-actions">
           <button type="button" class="btn btn-ghost" id="btn-clear-filters">Clear filters</button>
-          <button type="button" class="btn btn-ghost" id="btn-toggle-all">Expand all</button>
+          <button type="button" class="btn btn-secondary" id="btn-focus" aria-pressed="false" aria-controls="focus-panel">⚡ Speed audit</button>
         </div>
       </div>
     </section>
 
+    <section id="focus-panel" class="focus-panel card" aria-labelledby="focus-title" tabindex="-1" hidden>
+      <div class="focus-head">
+        <h2 id="focus-title">⚡ Speed audit</h2>
+        <span id="focus-meta" class="focus-meta" role="status" aria-live="polite"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="focus-exit">Exit (Esc)</button>
+      </div>
+      <div class="bar" role="presentation"><span class="bar-fill" id="focus-fill"></span></div>
+      <div id="focus-card" class="focus-card"></div>
+      <div class="focus-note" id="focus-note-box" hidden>
+        <label for="focus-note" class="note-label">Note for this item</label>
+        <textarea id="focus-note" maxlength="2000" placeholder="Add a private note…"></textarea>
+        <p class="dash-sub">Press Esc to return to triage.</p>
+      </div>
+      <div class="focus-actions">
+        <button type="button" class="btn btn-ghost" id="focus-prev" aria-label="Previous item">←</button>
+        <button type="button" class="btn btn-secondary" id="focus-skip">Skip <kbd>S</kbd></button>
+        <button type="button" class="btn btn-secondary" id="focus-notebtn">Note <kbd>N</kbd></button>
+        <button type="button" class="btn btn-secondary" id="focus-ai">🤖 AI prompt</button>
+        <button type="button" class="btn btn-primary" id="focus-pass">Pass ✓ <kbd>Y</kbd></button>
+        <button type="button" class="btn btn-ghost" id="focus-next" aria-label="Next item">→</button>
+      </div>
+      <p class="shortcut-line"><kbd>Y</kbd> pass · <kbd>S</kbd> skip · <kbd>N</kbd> note · <kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>Ctrl Z</kbd> undo · <kbd>Esc</kbd> exit</p>
+    </section>
+
     <section class="actions card" aria-labelledby="actions-title">
-      <h2 id="actions-title" class="actions-title">Backup &amp; reports</h2>
+      <h2 id="actions-title" class="actions-title">Share, backup &amp; reports</h2>
       <div class="actions-row">
         <button type="button" class="btn btn-secondary" id="btn-pr">🧾 Copy GitHub PR Audit Report</button>
+        <button type="button" class="btn btn-secondary" id="btn-png">🖼️ PNG scorecard</button>
+        <button type="button" class="btn btn-secondary" id="btn-snap">🔗 Copy snapshot link</button>
         <button type="button" class="btn btn-secondary" id="btn-copy-md">📋 Copy Markdown</button>
         <button type="button" class="btn btn-secondary" id="btn-export">⬆️ Export JSON</button>
         <button type="button" class="btn btn-secondary" id="btn-import">⬇️ Import JSON</button>
@@ -191,6 +256,7 @@
         <button type="button" class="btn btn-danger" id="btn-reset">Reset progress</button>
         <input type="file" id="import-file" accept="application/json,.json" hidden>
       </div>
+      <p class="dash-sub">Tip: drop a <code>.json</code> backup anywhere on this page to import it. Snapshot links contain only checked states, never your notes.</p>
     </section>
 
     <section id="list" class="list" aria-label="Checklist items"></section>
@@ -203,16 +269,48 @@
     </div>
 
     <footer class="app-footer">
-      <p>2026 Checklist PWA App · <span id="app-version">v2.0.0</span> · Your progress is stored only on this device.</p>
+      <p>2026 Checklist PWA App · <span id="app-version">v3.0.0</span> · Your progress is stored only on this device.</p>
+      <p class="shortcut-line"><kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Space</kbd> toggle · <kbd>I</kbd> inspect · <kbd>/</kbd> search · <kbd>Ctrl K</kbd> commands · <kbd>Ctrl Z</kbd> undo</p>
     </footer>
   </main>
+
+  <div id="inspector-scrim" class="inspector-scrim" aria-hidden="true"></div>
+  <aside id="inspector" class="inspector" aria-labelledby="insp-title">
+    <div class="insp-head">
+      <div class="insp-nav">
+        <button type="button" class="btn btn-ghost btn-icon" id="insp-prev" aria-label="Previous item">↑</button>
+        <button type="button" class="btn btn-ghost btn-icon" id="insp-next" aria-label="Next item">↓</button>
+      </div>
+      <p class="insp-kicker"><span id="insp-cat"></span></p>
+      <button type="button" class="btn btn-ghost btn-icon" id="insp-close" aria-label="Close inspector">✕</button>
+    </div>
+    <div class="insp-body">
+      <div class="item-meta"><span class="item-id" id="insp-id"></span><span class="chip" id="insp-pri"></span></div>
+      <h2 id="insp-title" class="insp-title" tabindex="-1"></h2>
+      <button type="button" class="btn btn-secondary insp-check" id="insp-check" aria-pressed="false">Mark complete</button>
+      <p id="insp-desc" class="item-desc"></p>
+      <div id="insp-tags" class="tags"></div>
+      <section class="insp-section" aria-labelledby="insp-verify-h">
+        <h3 id="insp-verify-h">How to verify</h3>
+        <p class="dash-sub" id="insp-tool"></p>
+        <ol class="verify-list" id="insp-verify"></ol>
+      </section>
+      <section class="insp-section" aria-labelledby="insp-note-h">
+        <h3 id="insp-note-h"><label for="insp-note">My note</label></h3>
+        <textarea id="insp-note" maxlength="2000" placeholder="Evidence, links, decisions…"></textarea>
+      </section>
+      <button type="button" class="btn btn-primary" id="insp-ai">🤖 Copy AI Fix Prompt</button>
+    </div>
+  </aside>
 
   <nav class="bottom-nav glass" aria-label="Quick navigation">
     <button type="button" class="bn-item" id="bn-dash"><span aria-hidden="true">📊</span><span>Dashboard</span></button>
     <button type="button" class="bn-item" id="bn-list"><span aria-hidden="true">✅</span><span>Checklist</span></button>
+    <button type="button" class="bn-item" id="bn-focus"><span aria-hidden="true">⚡</span><span>Speed</span></button>
     <button type="button" class="bn-item" id="bn-palette"><span aria-hidden="true">⌘</span><span>Search</span></button>
-    <button type="button" class="bn-item" id="bn-pr"><span aria-hidden="true">🧾</span><span>PR audit</span></button>
   </nav>
+
+  <div id="drop-overlay" class="drop-overlay" hidden aria-hidden="true"><div class="drop-box">Drop a .json backup to import it</div></div>
 
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
 

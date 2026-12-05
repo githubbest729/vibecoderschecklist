@@ -1,8 +1,22 @@
-# 2026 Checklist PWA App (v2.0)
+# 2026 Checklist PWA App (v3.0)
 
 An interactive **200-Point Vibe Coder's PWA Checklist**: 200 actionable checks across 10 categories for building, designing, auditing and shipping production-grade Progressive Web Apps in 2026.
 
 Live URL (after deployment): <https://githubbest729.github.io/vibecoderschecklist/>
+
+## What's new in v3.0
+
+- **Detail Inspector:** right drawer on desktop, bottom sheet on mobile, with notes, "How to verify" guidance and a Copy AI Fix Prompt button. It overlays the page, so the list never shifts.
+- **Speed Audit focus mode:** one unchecked item at a time with keyboard triage (`Y` pass, `S` skip, `N` note, arrow keys, `Esc` exit).
+- **Density switcher** (Compact / Comfortable / Spacious, saved) and sticky category headers when viewing all items.
+- **OKLCH accent hue picker** (Indigo, Emerald, Amber, Rose, Cyan, Slate) driven by a single `--accent-h` variable, saved separately for light and dark themes.
+- `@starting-style` + `transition-behavior: allow-discrete` entry/exit animations for dialogs, toasts and drawers, with keyframe fallbacks; all disabled under `prefers-reduced-motion`.
+- Inline SVG 10-category readiness chart on the dashboard; tabular numerals on every counter.
+- **Copy AI Fix Prompt** on every item (list, inspector and speed audit).
+- **Snapshot URL:** `#snap=...` encodes the 200 checked states as 200 bits (34 Base64URL characters). Opening one shows a read-only preview with "Clone to My Projects". Notes are never included.
+- **PNG audit scorecard:** 1200×630 via `<canvas>`; uses the Web Share API when file sharing is available, otherwise downloads.
+- **Keyboard and safety:** `J`/`K` move, `Space` toggles, `I` inspects, `/` searches, `Ctrl/Cmd+Z` undo (with undo toasts, also for reset, import and project delete), drag-and-drop `.json` import, and `navigator.setAppBadge()` showing remaining Must-Have blockers when supported.
+- Fixed: the offline banner no longer covers the sticky header.
 
 ## What's new in v2.0
 
